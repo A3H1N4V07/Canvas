@@ -66,6 +66,7 @@
         <div class="group end">
             <button data-action="image" title="Add a picture"><svg class="icon" aria-hidden="true"><use href="#i-image-plus"/></svg><span>Picture</span></button>
             <button class="clearCanvas" data-action="clear" title="Clear the canvas"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg><span>Clear</span></button>
+            <button id="shareButton" title="Draw with other people"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span id="shareCount">Share</span></button>
             <button class="saveImg primary" data-action="saveImage" title="Save as image (Ctrl+S)"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Save</span></button>
             <button id="panelButton" data-action="panel" title="Colors and layers" aria-label="Colors and layers"><svg class="icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
         </div>
@@ -172,7 +173,27 @@
         <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
 
+    <dialog id="share" aria-labelledby="shareTitle">
+        <h2 id="shareTitle">Draw together</h2>
+        <div id="shareReady">
+            <p>Anyone who opens this link can draw on this canvas with you.</p>
+            <div class="link">
+                <input id="shareLink" readonly aria-label="Link to this drawing">
+                <button id="copyLink" class="primary">Copy</button>
+            </div>
+            <p id="sharePeople"></p>
+        </div>
+        <div id="shareMissing" hidden>
+            <p>Live drawing needs the small server that comes with this project. In the project folder, run:</p>
+            <pre>npm install
+npm start</pre>
+            <p>Then open <strong>http://localhost:3000</strong> and press Share.</p>
+        </div>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+
     <script src="shapes.js"></script>
     <script src="app.js"></script>
+    <script src="collab.js"></script>
 </body>
 </html>

@@ -230,3 +230,8 @@ dd { color: var(--soft); }
     nav hr { flex: none; margin: 4px; border: 0; border-left: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Sharing */
+.link { display: flex; gap: 8px; }
+.link input { flex: 1; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: none; color: inherit; font: inherit; font-size: 16px; }
+pre { padding: 12px; border-radius: 7px; background: var(--hover); font-size: 14px; overflow-x: auto; }
