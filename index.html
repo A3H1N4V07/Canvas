@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas</title>
+    <link rel="stylesheet" href="style1.css">
+    <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" 
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <section class="tools">
+            <div class="row tools">
+                <h2 class="title">Tools</h2>
+                <ul class="options">
+                    <li class="option">
+                        <input type="range" id="slider" min="1" max="30" value="5">
+                    </li>
+                    <li class="option active" id="pencil">
+                        <i class="fa fa-pencil" id="pencil"></i>
+                        <span>Pencil</span>
+                    </li>
+                    <li class="option" id="brush">
+                        <i class="fa fa-paint-brush" id="paint brush"></i>
+                        <span>Brush</span>
+                    </li>
+                    <li class="option" id="eraser">
+                        <i class="fa fa-eraser" id="eraser"></i>
+                        <span>Eraser</span>
+                    </li>
+                    <li class="option" id="undo">
+                        <i class="fa fa-undo" id="icon"></i>
+                        <span>Undo</span>
+                    </li>
+                    <li class="option" id="redo">
+                        <i class="fa fa-redo" id="redo"></i>
+                        <span>Redo</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="row shapes">
+                <label class="title"><strong>Shapes</strong></label><label for="fillColor">(Fill Color)</label>
+                <input type="checkbox" id="fillColor"/>
+                <ul class="options">
+                    
+                    <li class="option" id="square">
+                        <i class="fa fa-square" id="icon"></i>
+                        <span>Square</span>
+                    </li>
+                    <li class="option" id="circle">
+                        <i class="fa fa-circle" id="icon"></i>
+                        <span>Circle</span>
+                    </li>
+                    <li class="option" id="hexagon">
+                        <i class="fa-solid fa-cube" id="icon"></i>
+                        <span>Hexagon</span>
+                    </li>
+                    <li class="option" id="triangle">
+                        <i class="fa fa-mountain" id="undo"></i>
+                        <span>Triangle</span>
+                    </li>
+                    <li class="option" id="pentagon">
+                        <i class="fa-solid fa-dice-d6" id="redo"></i>
+                        <span>Pentagon</span>
+                    </li>
+                    <li class="option" id="line">
+                        <i class="fa-solid fa-grip-lines" id="redo"></i>
+                        <span>Line</span>
+                    </li>
+                    <li class="option" id="pentagon">
+                        <i class="fa-solid fa-arrow-up" id="redo"></i>
+                        <span>Arrow</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="row colors">
+                <label class="colors"><strong>Colors</strong></label>
+                <ul class="options">
+                    <li class="option selected"></li>
+                    <li class="option"></li>
+                    <li class="option"></li>
+                    <li class="option"></li>
+                    <li class="option"></li>
+                    <li class="option">
+                        <input type="color" value="#00ff00" id="colorPicker">
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section class="drawingArea">
+            <canvas></canvas>
+        </section>
+        <div class="buttons">
+            <button class="clearCanvas">
+                <i class="fa fa-times"></i> Clear
+            </button>
+            <button class="save">
+                <i class="fa fa-floppy-disk"></i> SaveAsImage
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

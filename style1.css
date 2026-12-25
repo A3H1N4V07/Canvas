@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #05fff7;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    padding: 15px;
+    max-width: 1050px;
+}
+
+section {
+    background: white;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+/* Toolbar row (Tools + Shapes + Colors in single line) */
+.tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap; /* responsive on smaller screens */
+}
+
+/* Each row (tools, shapes, colors) inside toolbar */
+.tools .row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 10px;
+    border-right: 1px solid #ddd;
+}
+
+.tools .row:last-child {
+    border-right: none; /* remove border from last section */
+}
+
+.tools .options {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.row .options .option {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#slider {
+    width: 120px;
+}
+
+.option:is(:hover, .active) span {
+    color: lightblue;
+}
+
+/* Colors */
+.colors .options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.colors .option {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    margin-top: 3px;
+    position: relative;
+    cursor: pointer;
+}
+
+.colors .option:nth-child(1) {
+    background-color: white;
+    border: 1px solid #bfbfbf;
+}
+.colors .option:nth-child(2) { background-color: #000; }
+.colors .option:nth-child(3) { background-color: red; }
+.colors .option:nth-child(4) { background-color: green; }
+.colors .option:nth-child(5) { background-color: blue; }
+
+.colors .option:nth-child(6) {
+    width: 50px;
+    border-radius: 5px;
+}
+
+.colors .option.selected::before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 50%;
+    height: 12px;
+    width: 12px;
+    background: inherit;
+    border-radius: inherit;
+    border: 2px solid #fff;
+    transform: translate(-50%, -50%);
+}
+
+.colors .option:first-child.selected::before {
+    border-color: #ccc;
+}
+
+/* Drawing canvas */
+.drawingArea canvas {
+    width: 100%;
+    height: 500px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons below canvas */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    background: #05a6ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #027acc;
+}
