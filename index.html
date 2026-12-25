@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,11 +53,6 @@
             <button id="undo" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)"><svg class="icon" aria-hidden="true"><use href="#i-undo-2"/></svg></button>
             <button id="redo" data-action="redo" title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)"><svg class="icon" aria-hidden="true"><use href="#i-redo-2"/></svg></button>
         </div>
-        <div class="group zoom">
-            <button data-action="zoomOut" title="Zoom out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-zoom-out"/></svg></button>
-            <button id="zoomLevel" data-action="fit" title="Fit the page (Ctrl+0)">100%</button>
-            <button data-action="zoomIn" title="Zoom in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg></button>
-        </div>
         <div class="group extras">
             <button id="grid" data-action="grid" title="Grid" aria-label="Grid"><svg class="icon" aria-hidden="true"><use href="#i-grid-3x3"/></svg></button>
             <button id="theme" data-action="theme" title="Dark mode" aria-label="Dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -97,24 +92,29 @@
         <section id="stage">
             <canvas id="canvas" aria-label="Drawing area"></canvas>
             <textarea id="textEditor" aria-label="Text" placeholder="Type here" spellcheck="false" hidden></textarea>
+            <div class="group zoom">
+                <button data-action="zoomOut" title="Zoom out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-zoom-out"/></svg></button>
+                <button id="zoomLevel" data-action="fit" title="Fit the page (Ctrl+0)">100%</button>
+                <button data-action="zoomIn" title="Zoom in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg></button>
+            </div>
             <p id="toast" role="status"></p>
         </section>
 
         <aside aria-label="Colors and layers">
             <h2>Color</h2>
             <div id="swatches">
-                <button data-color="#000000" title="Black" aria-label="Black"></button>
+                <button data-color="#1b1e24" title="Black" aria-label="Black"></button>
                 <button data-color="#ffffff" title="White" aria-label="White"></button>
-                <button data-color="#ff0000" title="Red" aria-label="Red"></button>
-                <button data-color="#008000" title="Green" aria-label="Green"></button>
-                <button data-color="#0000ff" title="Blue" aria-label="Blue"></button>
-                <button data-color="#ff8a00" title="Orange" aria-label="Orange"></button>
-                <button data-color="#ffd500" title="Yellow" aria-label="Yellow"></button>
-                <button data-color="#8b2fc9" title="Purple" aria-label="Purple"></button>
-                <button data-color="#ff5fa2" title="Pink" aria-label="Pink"></button>
-                <button data-color="#7a4a21" title="Brown" aria-label="Brown"></button>
-                <button data-color="#8c9599" title="Gray" aria-label="Gray"></button>
-                <input type="color" id="colorPicker" value="#000000" title="Any color" aria-label="Any color">
+                <button data-color="#e5484d" title="Red" aria-label="Red"></button>
+                <button data-color="#f2884b" title="Orange" aria-label="Orange"></button>
+                <button data-color="#f5c84c" title="Yellow" aria-label="Yellow"></button>
+                <button data-color="#4cae7b" title="Green" aria-label="Green"></button>
+                <button data-color="#3b9ebf" title="Teal" aria-label="Teal"></button>
+                <button data-color="#4a6fd6" title="Blue" aria-label="Blue"></button>
+                <button data-color="#8b6fd0" title="Purple" aria-label="Purple"></button>
+                <button data-color="#d977a8" title="Pink" aria-label="Pink"></button>
+                <button data-color="#8d96a3" title="Gray" aria-label="Gray"></button>
+                <input type="color" id="colorPicker" value="#1b1e24" title="Any color" aria-label="Any color">
             </div>
 
             <div class="field"><label for="slider">Size</label><output id="sizeValue"></output></div>

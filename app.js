@@ -5,7 +5,7 @@ const Editor = (() => {
     const MAX_HISTORY = 100;
     const MAX_IMAGE = 1400;
     const BACKDROP = "#ffffff";
-    const ACCENT = "#0067b8";
+    const ACCENT = "#3a86c8";
     const HANDLE = 5;
 
     const $ = (s) => document.querySelector(s);
@@ -25,7 +25,7 @@ const Editor = (() => {
     let storageKey = "canvas-doc";
     let showGrid = false;
     let spaceHeld = false;
-    const style = { color: "#000000", width: 5, opacity: 1, fill: false };
+    const style = { color: "#1b1e24", width: 5, opacity: 1, fill: false };
     const view = { x: 0, y: 0, z: 1, fitted: true };
 
     let live = null; // the shape being drawn, moved or resized: { id, shape }
@@ -187,8 +187,9 @@ const Editor = (() => {
         wipe(ctx);
         setView(ctx);
         ctx.save();
-        ctx.shadowColor = "rgba(0,40,45,.28)";
-        ctx.shadowBlur = 24 * dpr();
+        ctx.shadowColor = isDark() ? "rgba(0,0,0,.5)" : "rgba(30,45,65,.22)";
+        ctx.shadowBlur = 20 * dpr();
+        ctx.shadowOffsetY = 5 * dpr();
         ctx.fillStyle = BACKDROP;
         ctx.fillRect(0, 0, PAGE.w, PAGE.h);
         ctx.restore();
@@ -250,7 +251,7 @@ const Editor = (() => {
         ctx.beginPath();
         for (let x = gap; x < PAGE.w; x += gap) { ctx.moveTo(x, 0); ctx.lineTo(x, PAGE.h); }
         for (let y = gap; y < PAGE.h; y += gap) { ctx.moveTo(0, y); ctx.lineTo(PAGE.w, y); }
-        ctx.strokeStyle = "rgba(0,90,100,.16)";
+        ctx.strokeStyle = "rgba(40,60,90,.12)";
         ctx.lineWidth = 1 / view.z;
         ctx.stroke();
     }
@@ -836,6 +837,7 @@ const Editor = (() => {
             root.dataset.theme = isDark() ? "light" : "dark";
             pref("canvas-theme", root.dataset.theme);
             refreshPanel();
+            requestDraw();
         },
         panel() { document.body.classList.toggle("panel-open"); },
         help() { $("#help").showModal(); },
@@ -977,6 +979,9 @@ const Editor = (() => {
         $("#opacity").value = Math.round(style.opacity * 100);
         $("#opacityValue").textContent = `${Math.round(style.opacity * 100)}%`;
         $("#fillColor").checked = style.fill;
+        for (const range of document.querySelectorAll("input[type=range]")) {
+            range.style.setProperty("--at", `${((range.value - range.min) / (range.max - range.min)) * 100}%`);
+        }
         const dot = $("#sizePreview").style;
         dot.width = dot.height = `${style.width}px`;
         dot.background = style.color;
